@@ -64,4 +64,6 @@ npm test
 npm pack --dry-run
 ```
 
+Source-level verification: 226 tests passed against commit 822567c on Node.js 24.22.1 using native TypeScript execution and independent Node crypto fixtures. npm and tsc were unavailable in that environment; ESM/CommonJS compilation, npm packaging, hosted CI, Node 20/22 and edge-runtime compatibility remain unverified. No live provider deliveries were tested.
+
 MIT licensed.
