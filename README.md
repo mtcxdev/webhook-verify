@@ -1,6 +1,26 @@
 # Webhook Verify
 
-Dependency-free TypeScript HMAC verification for server-side Node.js 20+ and Web Crypto-compatible edge runtimes. Initial implementation under review; not published or security-audited.
+Dependency-free TypeScript HMAC verification for server-side Node.js 20+ and Web Crypto-compatible edge runtimes. Source implementation on main; not published or independently security-audited.
+
+## Architecture
+
+**Runtime:** Dependency-free server-side TypeScript library.
+
+`src/index.ts` selects explicit provider protocols, validates bounded inputs, constructs signed payloads and delegates HMAC verification to native Web Crypto. No storage, network calls or automatic event processing.
+
+## Capabilities
+
+Verify raw-body webhook signatures, enforce supported freshness windows, rotate signing keys and handle custom symmetric HMAC protocols.
+
+## Get started
+
+```sh
+git clone https://github.com/mtcxdev/webhook-verify.git
+cd webhook-verify
+npm install
+npm test
+npm pack
+```
 
 ## Usage
 
@@ -64,6 +84,10 @@ npm test
 npm pack --dry-run
 ```
 
-Source-level verification: 226 tests passed against commit 822567c on Node.js 24.22.1 using native TypeScript execution and independent Node crypto fixtures. npm and tsc were unavailable in that environment; ESM/CommonJS compilation, npm packaging, hosted CI, Node 20/22 and edge-runtime compatibility remain unverified. No live provider deliveries were tested.
+Source-level verification: 226 tests passed against commit 822567c on Node.js 24.22.1 using native TypeScript execution and independent Node crypto fixtures. npm and tsc were unavailable in that environment; Hosted test, package dry-run and CommonJS import checks passed; broader Node and edge-runtime compatibility remain unverified. No live provider deliveries were tested.
 
 MIT licensed.
+
+## Support development
+
+This project is MIT licensed. All implemented functionality is available without a donation, paid tier or license check. If it helps you, consider [sponsoring mtcxdev on GitHub](https://github.com/sponsors/mtcxdev) to support maintenance, documentation and future improvements. Sponsorship is entirely optional.
